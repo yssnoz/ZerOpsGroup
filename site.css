@@ -85,7 +85,7 @@ article a:hover{color:var(--blue)}
 .cta h2{color:#f4f7fb;font-size:clamp(32px,4.4vw,54px);line-height:1.06;max-width:22ch;margin:16px 0 22px}
 .cta p{margin:0 0 30px;max-width:56ch;font-size:18px}
 .cta-actions{display:flex;gap:12px;flex-wrap:wrap}
-.cta-small{margin-top:26px;font-size:14px;color:#9fb3cc}
+.cta-small,.cta p.cta-small{margin:24px 0 0;font-size:14px;color:#9fb3cc}
 .cta-small a{color:#dbe7f6}
 
 /* footer (same as home) */
