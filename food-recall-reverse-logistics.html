@@ -22,103 +22,8 @@
 <meta name="twitter:image" content="https://zeropsgroup.com/preview-image.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#e7ebfd;--panel:#e0e5ef;--ink:#0c1a2b;--body:#313e4d;--sub:#566472;--line:#a8b3c7;
-    --accent:#092a4b;--accent-2:#3f77b3;
-    --display:"Cinzel",Georgia,serif;
-    --sans:"Raleway",system-ui,-apple-system,Segoe UI,sans-serif;
-    --mono:"Raleway",system-ui,sans-serif;
-  }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
-  body{margin:0;background:var(--bg);color:var(--body);font-family:var(--sans);font-size:18px;font-weight:500;line-height:1.68;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-  .wrap{max-width:720px;margin:0 auto;padding:0 26px}
-  .eyebrow{font-family:var(--mono);font-weight:700;font-size:11.5px;letter-spacing:.15em;text-transform:uppercase}
-  .label{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
-
-  /* nav (matches home) */
-  .site-head{background:#092a4b;border-bottom:1px solid #092a4b;position:relative}
-  .site-head::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .site-head .head-in{position:relative;z-index:1}
-  .head-in{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:13px 0}
-  .brand{display:flex;align-items:center;gap:10px}
-  .h-logo{display:inline-flex;align-items:center;line-height:0;text-decoration:none}
-  .h-logo .logo{height:30px;width:auto;display:block}
-  .h-name{font-family:var(--display);font-weight:600;font-size:18px;color:#f4f7fb;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
-  .back{font-family:var(--mono);font-size:12px;color:#c4d2e4;text-decoration:none}
-  .back:hover{color:#fff}
-
-  /* header */
-  .doc-head{border-bottom:1px solid var(--line)}
-  .doc-head-in{padding:44px 0 40px}
-  .doc-head .eyebrow{color:var(--accent-2)}
-  .crumbs{font-family:var(--mono);font-size:12px;color:var(--sub);margin-bottom:20px}
-  .crumbs a{color:var(--sub);text-decoration:none}
-  .crumbs a:hover{color:var(--accent)}
-  h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4.4vw,40px);line-height:1.22;letter-spacing:.005em;color:var(--ink);margin:12px 0 16px}
-  .standfirst{font-size:19px;color:var(--body);margin:0}
-
-  /* body */
-  article{padding:46px 0 20px}
-  article h2{font-family:var(--display);font-weight:600;font-size:23px;color:var(--ink);letter-spacing:.005em;margin:44px 0 14px}
-  article h2:first-child{margin-top:0}
-  article p{margin:0 0 20px}
-  article strong{color:var(--ink);font-weight:600}
-  .lead{font-size:19.5px}
-  .lead::first-letter{font-family:var(--display);font-size:56px;line-height:.82;float:left;padding:8px 12px 0 0;color:var(--accent-2);font-weight:700}
-  .pull{font-family:var(--sans);font-weight:500;font-size:21px;line-height:1.45;color:var(--ink);border-left:3px solid var(--accent-2);padding-left:22px;margin:34px 0;font-style:italic}
-  .checklist{list-style:none;margin:8px 0 24px;padding:0}
-  .checklist li{position:relative;padding:11px 0 11px 30px;border-bottom:1px solid var(--line);font-size:17px}
-  .checklist li:last-child{border-bottom:0}
-  .checklist li::before{content:"";position:absolute;left:2px;top:19px;width:8px;height:8px;background:var(--accent-2);border-radius:1px}
-  .note{background:#ffffff;border:1px solid var(--line);border-left:3px solid var(--accent-2);border-radius:3px;padding:18px 20px;margin:26px 0;font-size:16.5px;color:var(--body)}
-  .note b{color:var(--ink);font-weight:600}
-  .faq{margin:6px 0 0}
-  .faq h3{font-family:var(--sans);font-weight:600;font-size:17px;color:var(--ink);margin:22px 0 6px}
-  .faq p{font-size:16.5px;margin:0 0 8px}
-
-  /* cta (matches home) */
-  .cta{background:var(--accent);border-top:1px solid rgba(255,255,255,.10);margin-top:40px}
-  .cta-in{padding:52px 0 58px}
-  .cta .eyebrow{color:#86b6ec}
-  .cta h2{font-family:var(--display);font-weight:600;font-size:25px;color:#f4f7fb;margin:14px 0 12px;letter-spacing:-.01em}
-  .cta p{color:#c8d5e6;font-size:17px;max-width:56ch;margin:0 0 24px}
-  .cta-actions{display:flex;gap:12px;flex-wrap:wrap}
-  .book{display:inline-block;font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:.02em;color:#fff;background:#4d86c4;padding:14px 24px;text-decoration:none;border-radius:2px;transition:background .15s ease}
-  .book:hover{background:#619ad6}
-  .book-alt{background:transparent;border:1px solid #4d86c4;color:#dbe7f6}
-  .book-alt:hover{background:rgba(77,134,196,.16)}
-
-  .site-foot{border-top:1px solid var(--line);background:var(--bg)}
-  .foot-in{padding:26px 0 42px;font-family:var(--mono);font-size:12px;color:var(--sub);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .foot-in a{color:var(--sub);text-decoration:none}
-  .foot-in a:hover{color:var(--accent)}
-  a:focus-visible,.book:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
-
-  @media (max-width:600px){
-    body{font-size:16px}
-    .wrap{padding:0 20px}
-    .doc-head-in{padding:32px 0 30px}
-    article{padding:34px 0 12px}
-    article h2{font-size:21px;margin:34px 0 12px}
-    .lead{font-size:17.5px}
-    .cta-in{padding:42px 0 48px}
-    .cta h2{font-size:22px}
-    .foot-in{flex-direction:column;gap:8px}
-  }
-  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .doc-head{animation:fadeUp .7s ease .05s both}
-  article{animation:fadeUp .7s ease .16s both}
-  .cta{animation:fadeUp .7s ease .26s both}
-  .site-foot{animation:fadeUp .7s ease .32s both}
-  @media (prefers-reduced-motion:reduce){.doc-head,article,.cta,.site-foot{animation:none}}
-  .dl-callout{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#ffffff;border:1px solid var(--line);border-left:3px solid var(--accent-2);border-radius:6px;padding:18px 20px;margin:30px 0}
-  .dl-callout .dl-txt{font-size:16px;color:var(--body);max-width:58ch}
-  .dl-callout strong{color:var(--ink);font-weight:600}
-  .dl-callout .book{white-space:nowrap;flex-shrink:0}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -144,27 +49,28 @@
 </head>
 <body>
 
-<header class="site-head">
+<header class="head">
   <div class="wrap head-in">
-    <div class="brand">
-      <a class="h-logo" href="index.html" aria-label="ZerOps Group home"><img class="logo" src="logo-zog-white.png" alt="ZOG" /></a>
-      <a class="h-name" href="index.html">ZerOps Group</a>
+    <a class="brand" href="/" aria-label="ZerOps Group home"><img src="logo-zog.png" alt="" /><span>ZerOps Group</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/#lanes">Lanes</a><a href="/#method">Method</a><a href="/#team">Team</a><a href="/#writing" aria-current="page">Writing</a></nav>
+    <div class="head-r">
+      <a class="ulink" href="mailto:yassine@getzeropsgroup.com">yassine@getzeropsgroup.com</a>
+      <a class="wa" href="https://wa.me/212785707982" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.490-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.310l-.34-.2-3.57.93.95-3.48-.22-.36a9.39 9.39 0 0 1-1.44-5.02c0-5.19 4.23-9.42 9.43-9.42 2.52 0 4.88.98 6.66 2.76a9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.43-9.420 9.43zm8.02-17.45A11.27 11.27 0 0 0 12.04.72C5.79.72.7 5.8.7 12.05c0 2 .52 3.95 1.52 5.67L.6 23.28l5.7-1.5a11.3 11.3 0 0 0 5.73 1.47h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02z"/></svg> WhatsApp</a>
     </div>
-    <a class="back" href="index.html">&larr; back</a>
   </div>
 </header>
 
 <header class="doc-head">
-  <div class="wrap doc-head-in">
-    <p class="crumbs"><a href="index.html">ZerOps Group</a> &nbsp;/&nbsp; Recall guides</p>
-    <span class="eyebrow">Recall guide</span>
-    <h1>Food recall reverse logistics</h1>
-    <p class="standfirst">A food recall is the most common kind there is, and often the most time-sensitive &mdash; the product is frequently perishable, sometimes contaminated, and always on a public-health clock. Handling it isn&rsquo;t the same job as any other recall. The biology, the regulators, and the deadline all change the work.</p>
+  <div class="col doc-head-in">
+    <p class="crumbs rise"><a href="/">ZerOps Group</a> &nbsp;/&nbsp; <a href="/#writing">Recall guides</a></p>
+    <span class="eyebrow rise">Recall guide</span>
+    <h1 class="scan">Food recall reverse logistics</h1>
+    <p class="standfirst rise">A food recall is the most common kind there is, and often the most time-sensitive &mdash; the product is frequently perishable, sometimes contaminated, and always on a public-health clock. Handling it isn&rsquo;t the same job as any other recall. The biology, the regulators, and the deadline all change the work.</p>
   </div>
 </header>
 
-<main class="wrap">
-  <article>
+<main class="col">
+  <article class="rise">
     <p class="lead">A food recall is the most common kind of recall, and often the most time-sensitive. The product is frequently perishable, sometimes contaminated, and always on a public-health clock. Pulling it back and resolving it isn&rsquo;t the same job as a consumer-goods recall &mdash; the biology, the regulators, and the timeline all change the work.</p>
 
     <h2>Two regulators, not one</h2>
@@ -208,47 +114,34 @@
 
 <section class="cta">
   <div class="wrap cta-in">
-    <span class="eyebrow">Managing a food recall?</span>
-    <h2>We already know the operators equipped for food — and we&rsquo;ve vetted them.</h2>
-    <p>Tell us the product, whether it&rsquo;s temperature-sensitive, the volume, the states, and the deadline. We&rsquo;ll put you in the room with a facility set up for food recalls — cold-chain holds, denaturing, permitted disposal — prepped for your situation before you speak.</p>
-    <div class="cta-actions">
-      <a class="book" href="https://cal.com/yassine-zerhouni-zeropsgroup" target="_blank" rel="noopener">Book a 20-minute call &rarr;</a>
-      <a class="book book-alt" href="recall-intake.html">Submit the recall details &rarr;</a>
+    <span class="eyebrow rise">Managing a food recall?</span>
+    <h2 class="scan">We already know the operators equipped for food — and we&rsquo;ve vetted them.</h2>
+    <p class="rise">Tell us the product, whether it&rsquo;s temperature-sensitive, the volume, the states, and the deadline. We&rsquo;ll put you in the room with a facility set up for food recalls — cold-chain holds, denaturing, permitted disposal — prepped for your situation before you speak.</p>
+    <div class="cta-actions rise">
+      <a class="btn" href="mailto:yassine@getzeropsgroup.com?subject=Recall%3A%20what%20we%20need">Email us &rarr;</a>
+      <a class="btn ghost" href="recall-intake.html">Submit the recall details &rarr;</a>
+      <a class="btn ghost" href="https://wa.me/212785707982" target="_blank" rel="noopener">WhatsApp &rarr;</a>
     </div>
+    <p class="cta-small rise">No cost to your company. We reply within one business day. Prefer a call? <a href="https://cal.com/yassine-zerhouni-zeropsgroup" target="_blank" rel="noopener">Pick a time</a>.</p>
   </div>
 </section>
 
 <footer class="site-foot">
-  <div class="wrap foot-in">
-    <span>&copy; 2026 ZerOps Group &middot; Yassine Zerhouni</span>
-    <a href="mailto:yassine@getzeropsgroup.com">yassine@getzeropsgroup.com</a>
+  <div class="foot-in">
+    <span>&copy; 2026 ZerOps Group</span>
+    <nav>
+      <a href="/#lanes">Lanes</a>
+      <a href="/#team">Team</a>
+      <a href="/#writing">Writing</a>
+      <a href="recall-intake.html">Submit a recall</a>
+      <a href="https://www.linkedin.com/in/yassine-zerhouni-2bb7b9226/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
   </div>
 </footer>
+<script src="site.js"></script>
 
 
 <!-- Lead-magnet modal -->
-<style>
-  .ml-overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(9,20,35,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-  .ml-overlay.open{display:flex;animation:mlFade .2s ease both}
-  @keyframes mlFade{from{opacity:0}to{opacity:1}}
-  .ml-card{position:relative;width:100%;max-width:440px;background:#f5f3ee;border:1px solid #c9cdd6;border-radius:10px;box-shadow:0 24px 60px rgba(9,20,35,.35);padding:34px 30px 30px;font-family:"Raleway",system-ui,-apple-system,sans-serif;animation:mlUp .28s ease both}
-  @keyframes mlUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-  .ml-x{position:absolute;top:11px;right:14px;background:none;border:0;font-size:25px;line-height:1;color:#5b6472;cursor:pointer;padding:4px}
-  .ml-x:hover{color:#092a4b}
-  .ml-eyebrow{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#3f77b3;margin:0 0 8px}
-  .ml-card h3{font-family:"Cinzel",Georgia,serif;font-weight:600;font-size:21px;color:#0c1a2b;margin:0 0 10px;line-height:1.25}
-  .ml-sub{font-size:14.5px;color:#313e4d;line-height:1.55;margin:0 0 18px}
-  .ml-form{display:flex;flex-direction:column;gap:10px}
-  .ml-field{font-family:inherit;font-size:15px;color:#0c1a2b;background:#fff;border:1px solid #a8b3c7;border-radius:5px;padding:12px 13px;outline:none}
-  .ml-field:focus{border-color:#3f77b3;box-shadow:0 0 0 3px rgba(63,119,179,.15)}
-  .ml-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
-  .ml-submit{margin-top:4px;font-family:inherit;font-weight:600;font-size:14.5px;letter-spacing:.01em;color:#fff;background:#4d86c4;border:0;border-radius:4px;padding:13px 18px;cursor:pointer;transition:background .15s ease}
-  .ml-submit:hover{background:#619ad6}
-  .ml-submit:disabled{opacity:.6;cursor:default}
-  .ml-note{font-size:11.5px;color:#5b6472;line-height:1.5;margin:10px 0 0}
-  .ml-success p{font-size:14.5px;color:#313e4d;line-height:1.55;margin:6px 0 0}
-  .ml-error{color:#b4472b;font-size:14px;margin-top:12px}
-</style>
 <div class="ml-overlay" id="mlModal" role="dialog" aria-modal="true" aria-labelledby="mlTitle">
   <div class="ml-card" role="document">
     <button class="ml-x" type="button" aria-label="Close">&times;</button>
