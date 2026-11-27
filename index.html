@@ -350,8 +350,8 @@
       <div class="hero-row">
         <p class="rise d1" data-hero>We track federal enforcement filings in real time, qualify the exposure with the affected company and broker a single, pre-briefed introduction to the operator built for it. The company bears no cost.</p>
         <div class="hero-cta rise d2" data-hero>
-          <a class="btn" href="mailto:yassine@getzeropsgroup.com?subject=What%20we%20need">Tell us what you need &rarr;</a>
-          <a class="btn ghost" href="mailto:yassine@getzeropsgroup.com?subject=Partner%20inquiry">Become a partner &rarr;</a>
+          <a class="btn" href="contact.html#need">Tell us what you need &rarr;</a>
+          <a class="btn ghost" href="contact.html#partner">Become a partner &rarr;</a>
         </div>
       </div>
     </div>
@@ -497,7 +497,7 @@
             <li>One vetted partner matched to your situation, not a list.</li>
             <li>Your details stay between us and that partner.</li>
           </ul>
-          <div class="act"><a class="btn navy" href="mailto:yassine@getzeropsgroup.com?subject=What%20we%20need">Tell us what you need &rarr;</a></div>
+          <div class="act"><a class="btn navy" href="contact.html#need">Tell us what you need &rarr;</a></div>
         </div>
         <div class="door dark rise d1">
           <div class="kicker">Partners</div>
@@ -507,7 +507,7 @@
             <li>No retainer. No listing fee.</li>
             <li>Every mandate is confirmed with the company before it reaches you.</li>
           </ul>
-          <div class="act"><a class="btn" href="mailto:yassine@getzeropsgroup.com?subject=Partner%20inquiry">Become a partner &rarr;</a></div>
+          <div class="act"><a class="btn" href="contact.html#partner">Become a partner &rarr;</a></div>
         </div>
       </div>
     </div>
@@ -549,7 +549,7 @@
       <h2 class="scan">Tell us <em class="ac">where you're at.</em></h2>
       <p class="rise">One email is enough. We respond within a business day with a straight answer on whether we can place you.</p>
       <div class="cta-actions rise d1">
-        <a class="btn" href="mailto:yassine@getzeropsgroup.com?subject=What%20we%20need">Email us &rarr;</a>
+        <a class="btn" href="contact.html#need">Send us a message &rarr;</a>
         <a class="btn ghost" href="https://wa.me/212785707982" target="_blank" rel="noopener">WhatsApp &rarr;</a>
         <a class="btn ghost" href="recall-intake.html">Submit a recall &rarr;</a>
       </div>
@@ -585,15 +585,15 @@
   const revealEls = [...document.querySelectorAll('.scan,.rise')].filter(e => !e.hasAttribute('data-hero'));
   const show = e => e.classList.add('in');
   setTimeout(() => { heroEls.forEach(show); typeKicker(); }, INTRO_MS);
-  if (!('IntersectionObserver' in window) || reduce) { revealEls.forEach(show); }
+  if (reduce) { revealEls.forEach(show); }
   else {
-    const revealIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { show(en.target); revealIO.unobserve(en.target); } }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
-    setTimeout(() => revealEls.forEach(e => revealIO.observe(e)), INTRO_MS - 200);
-    /* anything jumped past (anchor links, fast scrolls) still gets revealed */
+    /* reveal everything already on screen, then the rest as it scrolls in */
+    const check = () => revealEls.forEach(e => { if (!e.classList.contains('in') && e.getBoundingClientRect().top < innerHeight - 20) show(e); });
+    setTimeout(() => { check(); requestAnimationFrame(check); }, INTRO_MS - 200);
+    addEventListener('pageshow', check);
     let tick = false;
-    addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => {
-      tick = false; revealEls.forEach(e => { if (!e.classList.contains('in') && e.getBoundingClientRect().top < innerHeight) show(e); });
-    }); }, { passive: true });
+    addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; check(); }); }, { passive: true });
+    addEventListener('resize', check);
   }
 
   /* typed kicker */
